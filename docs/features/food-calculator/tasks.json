@@ -80,7 +80,7 @@
         "src/features/food-calculator/domain/calculate.test.ts"
       ],
       "file": "docs/features/food-calculator/tasks/t04-calculate-entry-point.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",
