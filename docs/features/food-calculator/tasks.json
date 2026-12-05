@@ -36,7 +36,7 @@
         "src/features/food-calculator/domain/options.test.ts"
       ],
       "file": "docs/features/food-calculator/tasks/t02-offered-options.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",
