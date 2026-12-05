@@ -56,7 +56,7 @@
         "src/features/food-calculator/domain/weight.test.ts"
       ],
       "file": "docs/features/food-calculator/tasks/t03-weight-parsing.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",
