@@ -9,8 +9,8 @@ files_hint: ["src/features/food-calculator/domain/factorTable.ts", "src/features
 owner: "Stanislav Tytarenko"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 <!-- Self-contained task: work from what is inlined here. Every chunk carries a provenance

@@ -16,7 +16,7 @@
         "src/features/food-calculator/domain/constants.ts"
       ],
       "file": "docs/features/food-calculator/tasks/t01-factor-table-and-constants.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",

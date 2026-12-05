@@ -8,7 +8,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
-| T1 | Encode the published factor table, its lookup and the reference constants | domain | Stanislav Tytarenko | S | — | todo | — |
+| T1 | Encode the published factor table, its lookup and the reference constants | domain | Stanislav Tytarenko | S | — | done | COMMIT |
 | T2 | Derive the offered options and dependent-choice clearing | domain | Stanislav Tytarenko | S | T1 | todo | — |
 | T3 | Parse and range-check the raw weight text | domain | Stanislav Tytarenko | S | T1 | todo | — |
 | T4 | Calculate the amounts behind one domain entry point | domain | Stanislav Tytarenko | M | T1, T2, T3 | todo | — |
