@@ -182,6 +182,136 @@ sequenceDiagram
 
 **Critical flow 2:** N/A. There is no async work, no external dependency and no event: every step is a synchronous in-process call on the Pet owner's device.
 
+The flows below refine Critical flow 1 per acceptance criterion. Participants are generic: `<user>` is the Pet owner, `<ui>` is the food calculator screen, `<service>` is the pure food calculator domain. There is no `<data-store>`: nothing is persisted (repo ADR-0003, AC-12).
+
+### Calculate the daily amount and totals
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as <user>
+    participant UI as <ui>
+    participant S as <service>
+    Note over U,S: Precondition: every offered choice is selected and the weight is typed as text (US-01, US-02)
+    U->>UI: asks the calculator to calculate
+    UI->>S: calculate from the raw inputs (weight as typed text)
+    S->>S: parse the weight text, a decimal comma reads as a dot (AC-07)
+    S->>S: look up the one energy factor for the chosen combination, life stage only for a young pet (AC-09)
+    S->>S: RER = 70 x kg^0.75, MER = RER x factor, daily grams = MER / calorie density
+    S->>S: monthly = daily x 30, yearly = daily x 365, both from the unrounded daily amount
+    S-->>UI: unrounded daily, monthly and yearly grams
+    UI->>UI: rounds half up, daily to whole grams, totals to kg with one decimal, fixed number format
+    UI-->>U: shows daily grams, monthly total (30 days) and yearly total (365 days), announced as a status update
+    Note over UI: no persist step, the result lives only in screen state (AC-12)
+    Note over U,S: Postcondition: the result shown matches the inputs it was calculated from (AC-01, AC-02, AC-04)
+```
+
+### Reject missing or invalid input
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as <user>
+    participant UI as <ui>
+    participant S as <service>
+    Note over U,S: Precondition: at least one input is missing or invalid (US-03)
+    U->>UI: asks the calculator to calculate
+    UI->>S: calculate from the raw inputs (weight as typed text)
+    S->>S: check that every offered choice is selected (AC-05b)
+    S->>S: parse the weight text under the accepted weight input rule (AC-05)
+    alt species is not selected
+        S->>S: skip the weight range check, only the missing-species message (AC-06)
+    else weight is empty, zero, negative or not a number
+        S->>S: record the positive-number-in-kg message, no range check (AC-05)
+    else species is selected and the weight is a positive number
+        S->>S: check the species range, boundaries accepted, cat 0.3 to 15 kg, dog 0.5 to 90 kg (AC-06)
+    end
+    S-->>UI: every field error at once, no amounts
+    UI-->>U: no result, a message next to each affected field
+    U->>UI: changes a field that has a message
+    UI-->>U: removes that field's message only
+    Note over U,S: Postcondition: no result is shown until a calculate request passes validation
+```
+
+### Change an input
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as <user>
+    participant UI as <ui>
+    participant S as <service>
+    Note over U,S: Precondition: the form may hold a result and field messages from the last calculate request
+    U->>UI: changes any input
+    UI->>UI: removes the previous result and that field's message (AC-08)
+    alt species or life stage changed
+        UI->>S: ask for the offered options and normalised choices for the new species and life stage
+        S->>S: derive the options from the factor table only (AC-11)
+        S-->>UI: offered options, whether the life stage is a young pet, kept and cleared dependent choices
+        UI-->>U: shows only offered choices, no neutered status or activity for a young pet (AC-09), no high activity for a cat (AC-10)
+        UI-->>U: a cleared choice is empty and must be chosen again (AC-10)
+        UI-->>U: weight hint asks for the target weight of an adult or the current weight of a young pet (AC-03)
+    else any other input changed
+        UI-->>U: only the edited field changes
+    end
+    Note over U,S: Postcondition: no result is shown until the next calculate request (AC-08)
+```
+
+### Open and reload the page
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as <user>
+    participant UI as <ui>
+    participant S as <service>
+    Note over U,S: Precondition: the static page is delivered, no account and no sign-in (AC-12)
+    U->>UI: opens the calculator
+    UI->>S: ask for the offered options for an empty form
+    S-->>UI: offered options, nothing preselected
+    UI-->>U: shows empty choices, an empty weight field and an empty result area
+    UI-->>U: shows the disclaimer and the AAHA 2021 and Pet Nutrition Alliance source credit (AC-13, AC-11)
+    Note over UI: no read from storage and no network call, nothing is restored or sent (AC-12)
+    U->>UI: uses the calculator (the three flows above)
+    UI-->>U: the single disclaimer and source credit stay directly after the result area, with or without a result (AC-13)
+    U->>UI: reloads the page
+    UI-->>U: every field is empty again and no result is shown (AC-12)
+    Note over U,S: Postcondition: nothing entered was kept or sent anywhere
+```
+
+**Coverage (user stories and acceptance criteria → flows):**
+
+| Spec item | Shown in |
+|---|---|
+| US-01 | Calculate the daily amount and totals · Change an input |
+| US-02 | Calculate the daily amount and totals |
+| US-03 | Reject missing or invalid input |
+| US-04 | Open and reload the page |
+| US-05 | Open and reload the page |
+| US-06 | Change an input |
+| US-07 | Change an input (options only from the table) · Open and reload the page (source credit) · rest non-runtime (see AC-11) |
+| US-08 | N/A, non-runtime: pipeline artefacts, not a browser flow (see AC-14) |
+| AC-01, AC-02 | Calculate the daily amount and totals (happy path) |
+| AC-03 | Change an input (weight hint switches on the young-pet flag) |
+| AC-04 | Calculate the daily amount and totals (totals from the unrounded daily amount) |
+| AC-05 | Reject missing or invalid input (`else` weight not a positive number) |
+| AC-05b | Reject missing or invalid input (missing-choice check, all errors at once) |
+| AC-06 | Reject missing or invalid input (`alt` no species, `else` species range) |
+| AC-07 | Calculate the daily amount and totals (decimal comma parse step) |
+| AC-08 | Change an input (result and field message removed on any change) |
+| AC-09 | Change an input (no neutered status or activity for a young pet) · Calculate the daily amount and totals (factor by life stage only) |
+| AC-10 | Change an input (`alt` species or life stage changed: high activity not offered for a cat, cleared choice) |
+| AC-11 | Change an input (options derived from the table only) · Open and reload the page (source credit). The "every offered combination gives exactly the table's factor" check is non-runtime: domain unit tests in CI |
+| AC-12 | Open and reload the page (no storage read, no network call, empty after reload) · no persist step in any flow |
+| AC-13 | Open and reload the page (single disclaimer directly after the result area, with or without a result) |
+| AC-14 | N/A, non-runtime: verified by walking the feature folder after merge, not by a runtime flow |
+
+**Flags (for `design` / downstream):**
+
+- No participant outside §5: `<ui>` is the Web SPA container and `<service>` is the food calculator domain container. No `<data-store>`, `<external-system>` or `<message-bus>` appears in any flow.
+- No persist note in any flow, so no new entity, column or index → `data-model` has nothing to model (skip with the reason "no stored data").
+- The options request in "Change an input" also returns a young-pet flag that the UI uses for the AC-03 weight hint. This is consistent with feature ADR-0001 (one table drives options and factor) and needs no new ADR.
+
 ## 7. Deployment view
 
 <!-- N/A: reuses existing deployment unit, no infra change -->
