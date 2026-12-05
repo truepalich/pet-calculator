@@ -12,8 +12,8 @@ updated_at: "2026-12-05"
 - Daily food amount — the grams of the chosen food type a pet should eat per day: MER ÷ calorie density. NOT the daily energy requirement (that is in kcal, not grams).
 - Energy factor — the multiplier that turns RER into MER, looked up from the published factor table for one combination of species, life stage, neutered status and activity level. NOT a free-form modifier (factors are never invented or multiplied together).
 - Food type — the kind of food the pet owner feeds: dry or wet, each with a fixed reference calorie density. NOT a brand or product.
-- Ideal weight — the pet's target healthy body weight in kg, which the calculation is based on. NOT the pet's current weight when it is over- or underweight.
-- Life stage — the pet's age band used for the energy factor: for dogs under 4 months, 4–12 months or adult; for cats kitten (under 12 months) or adult. NOT the exact age in months or years.
+- Ideal weight — the body weight in kg the calculation is based on: for an adult pet its target healthy weight; for a young pet (life stage under 12 months) its current weight. NOT an adult pet's current weight when it is over- or underweight, and NOT a young pet's expected adult weight.
+- Life stage — the pet's age band used for the energy factor: for dogs under 4 months, 4 to under 12 months, or adult (12 months or older); for cats kitten (under 12 months) or adult (12 months or older). NOT the exact age in months or years.
 - MER — maintenance energy requirement: the kcal per day a pet needs, equal to RER × energy factor. NOT RER (the resting baseline).
 - Monthly total — the daily food amount × 30 days. NOT a calendar month (28–31 days).
 - Neutered status — whether an adult pet is neutered/spayed or intact. NOT relevant for a young pet (life stage under 12 months).
