@@ -20,7 +20,7 @@ A working browser-only page of indicative cat-and-dog calculators exists, and th
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
 | 1 | Project skeleton (`scaffold`): Vite + React + TS app shell, test harness, lint/typecheck, design tokens, CI; the app builds, boots and runs an empty test suite | `docs/architecture-map.md` §Module inventory | S | idea |
-| 2 | Food-amount calculator (`food-calculator`): a cat or dog owner enters the pet's data and sees the daily food amount plus monthly/yearly totals, with a "not veterinary advice" disclaimer | `docs/idea-brief.md` §7. Recommendation | S | spec'd → [`docs/features/food-calculator/`](features/food-calculator/spec.md) |
+| 2 | Food-amount calculator (`food-calculator`): a cat or dog owner enters the pet's data and sees the daily food amount plus monthly/yearly totals, with a "not veterinary advice" disclaimer | `docs/idea-brief.md` §7. Recommendation | S | building → [`docs/features/food-calculator/`](features/food-calculator/spec.md) |
 | 3 | Human-age calculator (`human-age-calculator`): a cat or dog owner enters the pet's age and sees its equivalent in "human years" | `docs/idea-brief.md` §1. Raw idea | S | idea |
 | 4 | Other pet calculators → see [Not yet specified](#not-yet-specified) | `docs/idea-brief.md` §1. Raw idea | fog | idea |
 
