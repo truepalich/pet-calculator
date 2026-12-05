@@ -9,8 +9,8 @@ files_hint: ["src/shared/ui/ResultCard/", "src/shared/ui/Disclaimer/"]
 owner: "Stanislav Tytarenko"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 <!-- Self-contained task: work from what is inlined here. Every chunk carries a provenance
