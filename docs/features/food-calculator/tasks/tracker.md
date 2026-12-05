@@ -17,7 +17,7 @@
 | T7 | Build shared ResultCard and Disclaimer | ui | Stanislav Tytarenko | S | — | done | COMMIT |
 | T8 | Build the FoodCalculator form | ui | Stanislav Tytarenko | M | T2, T4, T6 | done | COMMIT |
 | T9 | Show the result, disclaimer and source credit | ui | Stanislav Tytarenko | M | T5, T7, T8 | done | COMMIT |
-| T10 | Wire FoodCalculator into the app shell | wiring | Stanislav Tytarenko | S | T9 | todo | — |
+| T10 | Wire FoodCalculator into the app shell | wiring | Stanislav Tytarenko | S | T9 | done | COMMIT |
 | T11 | Record the pipeline artefact trail | docs | Stanislav Tytarenko | S | — | done | COMMIT |
 
 **Total:** 11 tasks, ~5 person-days (S ≈ 0.25–0.5 d, M ≈ 0.5–1 d).

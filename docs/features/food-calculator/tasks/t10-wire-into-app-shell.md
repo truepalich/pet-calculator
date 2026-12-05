@@ -9,8 +9,8 @@ files_hint: ["src/app/App.tsx", "src/app/App.test.tsx"]
 owner: "Stanislav Tytarenko"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 <!-- Self-contained task: work from what is inlined here. Every chunk carries a provenance

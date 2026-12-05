@@ -207,7 +207,7 @@
         "src/app/App.test.tsx"
       ],
       "file": "docs/features/food-calculator/tasks/t10-wire-into-app-shell.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
