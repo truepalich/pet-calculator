@@ -9,8 +9,8 @@ files_hint: ["docs/features/food-calculator/pipeline-trail.md"]
 owner: "Stanislav Tytarenko"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 <!-- Self-contained task: work from what is inlined here. Every chunk carries a provenance
