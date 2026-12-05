@@ -17,6 +17,6 @@
 | 9 | screens | done | [screens.md](screens.md) (SCR-01, all states) | `35757c3` |
 | 10 | tasks | done | [tasks/](tasks/_epic.md) (epic, tracker, T1–T11) + [tasks.json](tasks.json) | `47dd552` |
 | 11 | plan-tests | skipped | Size S on the `quick` route: no separate `test-plan.md` and no inline `## Test plan`; every task's Definition of Done names its own tests instead (see [tasks/](tasks/tracker.md)) | — |
-| 12 | implement | pending — filled by `implement` | Code + co-located tests, one commit per task with `SDD-Task` trailers; live status in [tasks/tracker.md](tasks/tracker.md) | `06a92b9` (roadmap → building), task commits in progress |
+| 12 | implement | done | Code + co-located tests in `src/features/food-calculator/` and six new `src/shared/ui/` primitives, one commit per task with `SDD-Task` trailers; all 11 tasks done in [tasks/tracker.md](tasks/tracker.md) | `06a92b9` (roadmap → building), `78f8b01`…`ffa2c0c` |
 | 13 | review | pending — filled by `review` | — | — |
 | 14 | ship | pending — filled by `ship` | — | — |
