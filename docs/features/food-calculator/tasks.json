@@ -161,7 +161,7 @@
         "src/features/food-calculator/ui/index.ts"
       ],
       "file": "docs/features/food-calculator/tasks/t08-food-calculator-form.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T9",
