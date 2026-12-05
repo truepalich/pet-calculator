@@ -181,3 +181,119 @@ describe("FoodCalculator form", () => {
     expect(screen.getByText("Choose a food type.")).toBeInTheDocument();
   });
 });
+
+const fillAdult = async (
+  u: ReturnType<typeof userEvent.setup>,
+  species: "Dog" | "Cat",
+  weight: string,
+  food: "dry" | "wet",
+) => {
+  await choose(u, "Species", species);
+  await choose(u, "Life stage", "adult (12 months or older)");
+  await choose(u, "Neutered status", "neutered");
+  await choose(u, "Activity level", "normal");
+  await u.type(
+    screen.getByRole("textbox", { name: "Ideal weight (kg)" }),
+    weight,
+  );
+  await choose(u, "Food type", food);
+};
+
+describe("FoodCalculator result and disclaimer", () => {
+  it("shows daily, monthly and yearly amounts for the AC-01 dog (AC-01, AC-04)", async () => {
+    const u = user();
+    render(<FoodCalculator />);
+    await fillAdult(u, "Dog", "10", "dry");
+    await calculate(u);
+    const region = screen.getByRole("status");
+    expect(region).toHaveTextContent("Daily food amount");
+    expect(region).toHaveTextContent("166 g");
+    expect(region).toHaveTextContent("5.0 kg");
+    expect(region).toHaveTextContent("30 days");
+    expect(region).toHaveTextContent("60.5 kg");
+    expect(region).toHaveTextContent("365 days");
+    expect(region).not.toHaveTextContent(/RER|MER|factor|kcal/i);
+  });
+
+  it("shows 260 g for the AC-02 cat", async () => {
+    const u = user();
+    render(<FoodCalculator />);
+    await fillAdult(u, "Cat", "4.5", "wet");
+    await calculate(u);
+    expect(screen.getByRole("status")).toHaveTextContent("260 g");
+  });
+
+  it("shows 185 g for the AC-09 young dog", async () => {
+    const u = user();
+    render(<FoodCalculator />);
+    await choose(u, "Species", "Dog");
+    await choose(u, "Life stage", "under 4 months");
+    await u.type(
+      screen.getByRole("textbox", { name: "Ideal weight (kg)" }),
+      "5",
+    );
+    await choose(u, "Food type", "dry");
+    await calculate(u);
+    expect(screen.getByRole("status")).toHaveTextContent("185 g");
+  });
+
+  it("treats a decimal comma like a dot (AC-07)", async () => {
+    const u = user();
+    render(<FoodCalculator />);
+    await fillAdult(u, "Cat", "4,5", "wet");
+    await calculate(u);
+    const withComma = screen.getByRole("status").textContent;
+    const weight = screen.getByRole("textbox", { name: "Ideal weight (kg)" });
+    await u.clear(weight);
+    await u.type(weight, "4.5");
+    await calculate(u);
+    expect(withComma).toContain("260 g");
+    expect(screen.getByRole("status").textContent).toBe(withComma);
+  });
+
+  it("clears the result when any input changes (AC-08)", async () => {
+    const u = user();
+    render(<FoodCalculator />);
+    await fillAdult(u, "Dog", "10", "dry");
+    await calculate(u);
+    expect(screen.getByRole("status")).toHaveTextContent("166 g");
+    await choose(u, "Food type", "wet");
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    await calculate(u);
+    await u.type(
+      screen.getByRole("textbox", { name: "Ideal weight (kg)" }),
+      "0",
+    );
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("shows one disclaimer with exclusions and source credit right after the result area (AC-11, AC-13)", async () => {
+    const u = user();
+    render(<FoodCalculator />);
+    const check = () => {
+      const notes = screen.getAllByRole("note");
+      expect(notes).toHaveLength(1);
+      const [note] = notes;
+      expect(note).toHaveTextContent(/indicative.*not veterinary advice/i);
+      for (const exclusion of [
+        "pregnant or lactating pets",
+        "weight-loss plans",
+        "senior pets",
+        "pets with medical conditions",
+        "large-breed puppies still growing after 12 months",
+        "feeding more than one food type or treats",
+        "consult a veterinarian",
+        "AAHA 2021",
+        "Pet Nutrition Alliance",
+      ]) {
+        expect(note).toHaveTextContent(exclusion);
+      }
+      expect(screen.getByRole("status").nextElementSibling).toBe(note);
+    };
+    check();
+    await fillAdult(u, "Dog", "10", "dry");
+    await calculate(u);
+    expect(screen.getByRole("status")).toHaveTextContent("166 g");
+    check();
+  });
+});

@@ -188,7 +188,7 @@
         "src/features/food-calculator/ui/FoodCalculator.test.tsx"
       ],
       "file": "docs/features/food-calculator/tasks/t09-result-and-disclaimer-on-screen.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",
