@@ -1,5 +1,25 @@
+.wrapper {
+  position: relative;
+  display: block;
+}
+
+.wrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid var(--color-text-muted);
+  border-bottom: 2px solid var(--color-text-muted);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
 .select {
-  padding: var(--space-2) var(--space-3);
+  appearance: none;
+  width: 100%;
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);

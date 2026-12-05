@@ -26,18 +26,20 @@ export function Select({
 }: SelectProps) {
   const offered = options.some((option) => option.value === value);
   return (
-    <select
-      {...rest}
-      className={styles.select}
-      value={offered ? value : ""}
-      onChange={(event) => onChange(event.target.value)}
-    >
-      <option value="">{placeholder}</option>
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </select>
+    <span className={styles.wrapper}>
+      <select
+        {...rest}
+        className={styles.select}
+        value={offered ? value : ""}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </span>
   );
 }
