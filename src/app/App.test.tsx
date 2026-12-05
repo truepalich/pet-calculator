@@ -12,7 +12,7 @@ describe("App", () => {
   it("renders the app heading", () => {
     render(<App />);
     expect(
-      screen.getByRole("heading", { level: 1, name: /pet calculator/i }),
+      screen.getByRole("heading", { level: 1, name: /pet food calculator/i }),
     ).toBeInTheDocument();
   });
 

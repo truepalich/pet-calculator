@@ -19,6 +19,9 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
+  /* Layout */
+  --layout-max-width: 40rem;
+
   /* Radius */
   --radius-sm: 4px;
   --radius-md: 8px;
