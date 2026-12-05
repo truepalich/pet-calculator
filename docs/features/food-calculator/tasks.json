@@ -98,7 +98,7 @@
         "src/features/food-calculator/ui/format.test.ts"
       ],
       "file": "docs/features/food-calculator/tasks/t05-format-result-values.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",

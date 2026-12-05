@@ -12,7 +12,7 @@
 | T2 | Derive the offered options and dependent-choice clearing | domain | Stanislav Tytarenko | S | T1 | done | COMMIT |
 | T3 | Parse and range-check the raw weight text | domain | Stanislav Tytarenko | S | T1 | done | COMMIT |
 | T4 | Calculate the amounts behind one domain entry point | domain | Stanislav Tytarenko | M | T1, T2, T3 | done | COMMIT |
-| T5 | Round and format the result values | ui | Stanislav Tytarenko | S | — | todo | — |
+| T5 | Round and format the result values | ui | Stanislav Tytarenko | S | — | done | COMMIT |
 | T6 | Build shared Field, NumberInput, Select, Button | ui | Stanislav Tytarenko | M | — | todo | — |
 | T7 | Build shared ResultCard and Disclaimer | ui | Stanislav Tytarenko | S | — | todo | — |
 | T8 | Build the FoodCalculator form | ui | Stanislav Tytarenko | M | T2, T4, T6 | todo | — |
