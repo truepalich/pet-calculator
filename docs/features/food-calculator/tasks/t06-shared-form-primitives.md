@@ -9,8 +9,8 @@ files_hint: ["src/shared/ui/Field/", "src/shared/ui/NumberInput/", "src/shared/u
 owner: "Stanislav Tytarenko"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 <!-- Self-contained task: work from what is inlined here. Every chunk carries a provenance

@@ -13,7 +13,7 @@
 | T3 | Parse and range-check the raw weight text | domain | Stanislav Tytarenko | S | T1 | done | COMMIT |
 | T4 | Calculate the amounts behind one domain entry point | domain | Stanislav Tytarenko | M | T1, T2, T3 | done | COMMIT |
 | T5 | Round and format the result values | ui | Stanislav Tytarenko | S | — | done | COMMIT |
-| T6 | Build shared Field, NumberInput, Select, Button | ui | Stanislav Tytarenko | M | — | todo | — |
+| T6 | Build shared Field, NumberInput, Select, Button | ui | Stanislav Tytarenko | M | — | done | COMMIT |
 | T7 | Build shared ResultCard and Disclaimer | ui | Stanislav Tytarenko | S | — | todo | — |
 | T8 | Build the FoodCalculator form | ui | Stanislav Tytarenko | M | T2, T4, T6 | todo | — |
 | T9 | Show the result, disclaimer and source credit | ui | Stanislav Tytarenko | M | T5, T7, T8 | todo | — |
