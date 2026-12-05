@@ -1,0 +1,228 @@
+{
+  "slug": "food-calculator",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Encode the published factor table, its lookup and the reference constants in the domain",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-11"
+      ],
+      "dod": "factorTable.test.ts passes with 10 of 10 published factor rows reproduced exactly, 'any' rows and out-of-table combinations covered.",
+      "files_hint": [
+        "src/features/food-calculator/domain/factorTable.ts",
+        "src/features/food-calculator/domain/factorTable.test.ts",
+        "src/features/food-calculator/domain/constants.ts"
+      ],
+      "file": "docs/features/food-calculator/tasks/t01-factor-table-and-constants.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "Derive the offered options and dependent-choice clearing from the factor table",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-09",
+        "AC-10",
+        "AC-11"
+      ],
+      "dod": "options.test.ts passes: offered options per species/life stage, dependent-choice clearing, and every offered combination resolves to exactly one table factor.",
+      "files_hint": [
+        "src/features/food-calculator/domain/options.ts",
+        "src/features/food-calculator/domain/options.test.ts"
+      ],
+      "file": "docs/features/food-calculator/tasks/t02-offered-options.md",
+      "status": "done"
+    },
+    {
+      "id": "T3",
+      "title": "Parse and range-check the raw weight text in the domain",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-05",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "weight.test.ts passes for every accepted and rejected weight input and every cat/dog range boundary.",
+      "files_hint": [
+        "src/features/food-calculator/domain/weight.ts",
+        "src/features/food-calculator/domain/weight.test.ts"
+      ],
+      "file": "docs/features/food-calculator/tasks/t03-weight-parsing.md",
+      "status": "done"
+    },
+    {
+      "id": "T4",
+      "title": "Calculate the unrounded daily, monthly and yearly amounts behind one domain entry point",
+      "layer": "domain",
+      "deps": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-04",
+        "AC-05b",
+        "AC-09"
+      ],
+      "dod": "calculate.test.ts passes: AC-01, AC-02, AC-04, AC-09 worked examples within ±1 g and every AC-05b missing-choice combination reported at once.",
+      "files_hint": [
+        "src/features/food-calculator/domain/calculate.ts",
+        "src/features/food-calculator/domain/calculate.test.ts"
+      ],
+      "file": "docs/features/food-calculator/tasks/t04-calculate-entry-point.md",
+      "status": "done"
+    },
+    {
+      "id": "T5",
+      "title": "Round and format the result values with a fixed number format",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-04"
+      ],
+      "dod": "format.test.ts passes: 166 g, 260 g, 5.0 kg, 60.5 kg and both half-boundary cases, with a locale-fixed number format.",
+      "files_hint": [
+        "src/features/food-calculator/ui/format.ts",
+        "src/features/food-calculator/ui/format.test.ts"
+      ],
+      "file": "docs/features/food-calculator/tasks/t05-format-result-values.md",
+      "status": "done"
+    },
+    {
+      "id": "T6",
+      "title": "Build the shared form primitives Field, NumberInput, Select and Button",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-03",
+        "AC-05"
+      ],
+      "dod": "Component tests for Field, NumberInput, Select and Button pass, proving visible labels, hint/error linked via aria-describedby and aria-invalid.",
+      "files_hint": [
+        "src/shared/ui/Field/",
+        "src/shared/ui/NumberInput/",
+        "src/shared/ui/Select/",
+        "src/shared/ui/Button/"
+      ],
+      "file": "docs/features/food-calculator/tasks/t06-shared-form-primitives.md",
+      "status": "done"
+    },
+    {
+      "id": "T7",
+      "title": "Build the shared ResultCard live region and Disclaimer primitives",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-11",
+        "AC-13"
+      ],
+      "dod": "Component tests for ResultCard (always-present role=status region) and Disclaimer (product sentence + slot) pass.",
+      "files_hint": [
+        "src/shared/ui/ResultCard/",
+        "src/shared/ui/Disclaimer/"
+      ],
+      "file": "docs/features/food-calculator/tasks/t07-shared-result-and-disclaimer.md",
+      "status": "done"
+    },
+    {
+      "id": "T8",
+      "title": "Build the FoodCalculator form with offered options, validation messages and input-change rules",
+      "layer": "ui",
+      "deps": [
+        "T2",
+        "T4",
+        "T6"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-05",
+        "AC-05b",
+        "AC-06",
+        "AC-09",
+        "AC-10"
+      ],
+      "dod": "FoodCalculator.test.tsx passes for SCR-01 default, young-pet, adult, validation and empty states (AC-03, AC-05, AC-05b, AC-06, AC-09, AC-10).",
+      "files_hint": [
+        "src/features/food-calculator/ui/FoodCalculator.tsx",
+        "src/features/food-calculator/ui/FoodCalculator.module.css",
+        "src/features/food-calculator/ui/FoodCalculator.test.tsx",
+        "src/features/food-calculator/ui/index.ts"
+      ],
+      "file": "docs/features/food-calculator/tasks/t08-food-calculator-form.md",
+      "status": "done"
+    },
+    {
+      "id": "T9",
+      "title": "Show the formatted result, the single disclaimer and the source credit on the FoodCalculator screen",
+      "layer": "ui",
+      "deps": [
+        "T5",
+        "T7",
+        "T8"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-04",
+        "AC-07",
+        "AC-08",
+        "AC-11",
+        "AC-13"
+      ],
+      "dod": "FoodCalculator.test.tsx passes for SCR-01 success: AC-01/02/04/07/08 values in the status region and one disclaimer + source credit after it (AC-11, AC-13).",
+      "files_hint": [
+        "src/features/food-calculator/ui/FoodCalculator.tsx",
+        "src/features/food-calculator/ui/FoodCalculator.module.css",
+        "src/features/food-calculator/ui/FoodCalculator.test.tsx"
+      ],
+      "file": "docs/features/food-calculator/tasks/t09-result-and-disclaimer-on-screen.md",
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "title": "Wire FoodCalculator into the app shell and drop the shell's duplicate disclaimer",
+      "layer": "wiring",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-12",
+        "AC-13"
+      ],
+      "dod": "App.test.tsx passes: exactly one disclaimer, no storage or network call, empty after remount; full CI pipeline incl. build green.",
+      "files_hint": [
+        "src/app/App.tsx",
+        "src/app/App.test.tsx"
+      ],
+      "file": "docs/features/food-calculator/tasks/t10-wire-into-app-shell.md",
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "title": "Record the food-calculator pipeline artefact trail with every skipped stage's reason",
+      "layer": "docs",
+      "deps": [],
+      "acs": [
+        "AC-14"
+      ],
+      "dod": "pipeline-trail.md has a row for every stage from specify to ship, each with an artefact link or skip reason, none blank.",
+      "files_hint": [
+        "docs/features/food-calculator/pipeline-trail.md"
+      ],
+      "file": "docs/features/food-calculator/tasks/t11-pipeline-trail.md",
+      "status": "done"
+    }
+  ]
+}
